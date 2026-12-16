@@ -67,6 +67,7 @@ public class StudentCrudView implements Serializable {
         } catch (Exception e) {
             Messages.addGlobalError("Error getting students %s", e.getMessage());
         }
+        // catch web application exception before system exception
     }
 
     /**

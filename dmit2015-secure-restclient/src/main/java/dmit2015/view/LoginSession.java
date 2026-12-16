@@ -50,12 +50,12 @@ public class LoginSession implements Serializable {
         if (loginResponsePayload == null) {
             nextPage = "/login?faces-redirect=true";
         } else {
-            // Check if token has expired
-            if (LocalDateTime.now().isAfter(expiresIn)) {
-                // get a new token
-                String refreshToken = loginResponsePayload.getString("refresh_token");
-                loginResponsePayload = _loginRestClient.refreshToken(refreshToken, oidcClientId, oidcClientSecret,"refresh_token");
-            }
+//            // Check if token has expired
+//            if (LocalDateTime.now().isAfter(expiresIn)) {
+//                // get a new token
+//                String refreshToken = loginResponsePayload.getString("refresh_token");
+//                loginResponsePayload = _loginRestClient.refreshToken(refreshToken, oidcClientId, oidcClientSecret,"refresh_token");
+//            } we don't want to automatically refresh the token 403 menas they are autehticated but don't have the right role/resource to access 401 -unauthenticated/ 403 - forbidden
         }
 
         return nextPage;
